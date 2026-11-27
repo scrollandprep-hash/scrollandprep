@@ -4,6 +4,7 @@ date: 2026-11-24
 section: prelims
 paper: "GS III · Economy"
 summary: "Who lends to whom, and why your EMI cares."
+exams: ["UPSC", "SSC", "Banking"]
 ---
 
 - **Repo rate:** the rate at which the **RBI lends** to banks against government securities. Higher repo rate means costlier loans, and your EMI goes up.

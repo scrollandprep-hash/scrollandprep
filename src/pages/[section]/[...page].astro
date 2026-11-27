@@ -3,6 +3,7 @@ import type { GetStaticPaths, Page } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Row from '../../components/Row.astro';
+import ExamFilter from '../../components/ExamFilter.astro';
 import { getPosts, SECTIONS, SECTION_KEYS, type Post, type SectionKey } from '../../lib/content';
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -20,7 +21,8 @@ const info = SECTIONS[section];
 const asRows = section === 'prelims';
 ---
 <Base title={page.currentPage > 1 ? `${info.name} · Page ${page.currentPage}` : info.name} description={info.blurb}>
-  <section class="band">
+  <ExamFilter />
+  <section class="band" data-group>
     <div class="wrap">
       <div class="sh"><h1>{info.name}</h1></div>
       <p class="sub">{info.blurb}</p>
@@ -28,6 +30,7 @@ const asRows = section === 'prelims';
       {asRows
         ? <div>{page.data.map((p) => <Row post={p} />)}</div>
         : <div class="grid4">{page.data.map((p) => <Card post={p} tall={section === 'visuals'} showSummary={section !== 'visuals'} />)}</div>}
+      <p class="none" hidden></p>
       {(page.url.prev || page.url.next) && (
         <nav class="pager" aria-label="Pages">
           {page.url.prev ? <a href={page.url.prev}>← Newer</a> : <span></span>}

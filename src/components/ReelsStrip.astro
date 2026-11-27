@@ -1,0 +1,40 @@
+---
+import site from '../data/site.json';
+const reels = site.instagram_reels ?? [];
+---
+{reels.length > 0 && (
+  <section class="band reels" aria-labelledby="reels-h">
+    <div class="wrap">
+      <div class="sh">
+        <h2 id="reels-h">{site.reels_title || 'Watch it in 60 seconds'}</h2>
+        <div class="rnav">
+          <button type="button" data-dir="-1" aria-label="Previous reels">←</button>
+          <button type="button" data-dir="1" aria-label="Next reels">→</button>
+        </div>
+      </div>
+      <div class="rs" tabindex="0" aria-label="Latest reels">
+        {reels.map((r) => (
+          <a class="reel" href={r.url || site.instagram_url} target="_blank" rel="noopener">
+            <div class="rimg">
+              {r.image && <img src={r.image} alt="" loading="lazy">}
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+            </div>
+            <span>{r.title}</span>
+          </a>
+        ))}
+      </div>
+      <p style="margin:18px 0 0"><a class="red" style="font-weight:600;text-decoration:none" href={site.instagram_url} target="_blank" rel="noopener">Follow {site.instagram_handle} on Instagram →</a></p>
+    </div>
+  </section>
+)}
+
+<script>
+  const rs = document.querySelector<HTMLElement>('.rs');
+  document.querySelectorAll<HTMLButtonElement>('.rnav button').forEach((b) => {
+    b.addEventListener('click', () => rs?.scrollBy({ left: Number(b.dataset.dir) * rs.clientWidth * 0.8, behavior: 'smooth' }));
+  });
+  rs?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') rs.scrollBy({ left: 220, behavior: 'smooth' });
+    if (e.key === 'ArrowLeft') rs.scrollBy({ left: -220, behavior: 'smooth' });
+  });
+</script>

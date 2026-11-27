@@ -25,12 +25,13 @@ const year = new Date().getFullYear();
   <meta property="og:url" content={canonical}>
   {ogImage && <meta property="og:image" content={ogImage}>}
   <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'}>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title={site.site_name} href="/rss.xml">
   <link rel="sitemap" href="/sitemap-index.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script is:inline>
     // Dashboard invites and password resets land on the homepage with a token: send them to /admin.
     if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
@@ -41,13 +42,13 @@ const year = new Date().getFullYear();
 <body>
   <header class="site-head">
     <div class="hd">
-      <a class="logo" href="/" aria-label={`${site.site_name} home`}>Scroll<span>&amp;Prep</span></a>
+      <a class="brand" href="/" aria-label={`${site.site_name} home`}><img src="/logo.png" alt="" width="34" height="35"><span class="wordmark">{site.site_name}</span></a>
       <nav class="nav" aria-label="Main">
         {SECTION_KEYS.map((k) => (
           <a href={`/${k}/`} aria-current={path.startsWith(`/${k}`) ? 'page' : undefined}>{SECTIONS[k].name}</a>
         ))}
         <a href="/search/" aria-current={path.startsWith('/search') ? 'page' : undefined}>Search</a>
-        <a class="ig" href={site.instagram_url} target="_blank" rel="noopener">Watch reels</a>
+        <a class="ig" href={site.instagram_url} target="_blank" rel="noopener">Watch reels →</a>
       </nav>
     </div>
   </header>
@@ -58,7 +59,7 @@ const year = new Date().getFullYear();
     <div class="wrap">
       <div class="fg">
         <div>
-          <a class="logo" href="/">Scroll<span>&amp;Prep</span></a>
+          <a class="brand" href="/"><img src="/logo.png" alt="" width="34" height="35"><span class="wordmark">{site.site_name}</span></a>
           <p class="tl">{site.footer_tagline}</p>
         </div>
         <div>

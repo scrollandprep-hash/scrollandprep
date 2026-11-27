@@ -6,6 +6,8 @@ paper: "GS II · Polity"
 summary: "Why one line in the Constitution keeps turning up in big verdicts, and in Mains questions."
 thumb_label: "Art. 142"
 pinned: true
+exams: ["UPSC", "MPPSC", "Judiciary"]
+featured: true
 ---
 
 Article 142(1) lets the Supreme Court pass **any decree or order necessary for doing complete justice** in a case pending before it. No other court in India has this power.

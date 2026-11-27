@@ -5,6 +5,7 @@ section: daily
 paper: "GS I · Geography"
 summary: "Pacific Ocean temperatures shape India's monsoon. Here is how it reaches your plate."
 thumb_label: "El Niño"
+exams: ["UPSC", "MPPSC", "SSC"]
 ---
 
 **El Niño** is the unusual warming of sea-surface temperatures in the central and eastern equatorial Pacific. **La Niña** is the opposite, unusual cooling. Together they form ENSO, the El Niño–Southern Oscillation.

@@ -5,6 +5,7 @@ section: prelims
 paper: "GS II · Polity"
 summary: "All twelve Schedules with one memory hook each."
 pinned: true
+exams: ["UPSC", "MPPSC", "SSC", "Judiciary"]
 ---
 
 | Schedule | What it covers |

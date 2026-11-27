@@ -1,0 +1,37 @@
+---
+import site from '../data/site.json';
+const exams: string[] = site.exam_filters ?? [];
+---
+<div class="filter">
+  <div class="fb" role="group" aria-label="Show stories for">
+    <span>Show stories for</span>
+    <button type="button" class="chip" data-exam="" aria-pressed="true">All exams</button>
+    {exams.map((e) => <button type="button" class="chip" data-exam={e} aria-pressed="false">{e}</button>)}
+  </div>
+</div>
+
+<script>
+  // Hides posts not tagged for the chosen exam. Posts with no exam tags show for everyone.
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-exam]')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-exams]')];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+
+  function apply(exam: string) {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.exam === exam)));
+    items.forEach((el) => {
+      const tags = (el.dataset.exams || '').split(' ').filter(Boolean);
+      el.hidden = !!exam && tags.length > 0 && !tags.includes(exam);
+    });
+    groups.forEach((g) => {
+      const visible = g.querySelectorAll('[data-exams]:not([hidden])').length;
+      const none = g.querySelector<HTMLElement>('.none');
+      if (none) { none.hidden = visible > 0; none.textContent = `Nothing for ${exam} here yet.`; }
+    });
+    try { localStorage.setItem('sp-exam', exam); } catch {}
+  }
+
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.exam || '')));
+  let saved = '';
+  try { saved = localStorage.getItem('sp-exam') || ''; } catch {}
+  if (saved && chips.some((c) => c.dataset.exam === saved)) apply(saved);
+</script>

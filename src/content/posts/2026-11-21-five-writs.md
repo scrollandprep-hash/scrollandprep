@@ -4,6 +4,7 @@ date: 2026-11-21
 section: prelims
 paper: "GS II · Polity"
 summary: "Habeas corpus to quo warranto, with the Article numbers."
+exams: ["UPSC", "MPPSC", "SSC", "Judiciary"]
 ---
 
 The Supreme Court issues writs under **Article 32**. High Courts issue them under **Article 226**, which is wider because it covers any legal right, not just Fundamental Rights.

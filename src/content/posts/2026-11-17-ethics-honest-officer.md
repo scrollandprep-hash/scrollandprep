@@ -5,6 +5,7 @@ section: mains
 paper: "GS IV"
 summary: "Stakeholders, options and the answer that scores."
 thumb_label: "Ethics"
+exams: ["UPSC", "MPPSC"]
 ---
 
 **The case:** you are a district officer. A file for a hospital project has been delayed for months. A senior politician asks you to clear it quickly, but you find the contractor has not met safety norms.

@@ -1,0 +1,6 @@
+---
+// The exclamation mark from the logo, drawn as a tiny SVG.
+interface Props { class?: string; }
+const { class: cls = 'mk' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 14 22" aria-hidden="true"><path d="M1 0h12l-3 14H4z"/><path d="M7 16l3.5 2-1 4h-5l-1-4z"/></svg>

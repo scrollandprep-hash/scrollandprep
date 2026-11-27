@@ -16,6 +16,8 @@ const posts = defineCollection({
     image: z.string().optional(),          // /uploads/...
     image_alt: z.string().optional(),
     reel: z.string().optional(),           // Instagram reel link
+    exams: z.array(z.string()).default([]), // empty = relevant to every exam
+    featured: z.boolean().default(false),  // "Today's top story"
     pinned: z.boolean().default(false),    // show in "Most Saved"
     draft: z.boolean().default(false),
   }),

@@ -5,6 +5,7 @@ section: daily
 paper: "GS III · Environment"
 summary: "A port, an airport and a rainforest, and the trade-offs examiners love to ask about."
 thumb_label: "Nicobar"
+exams: ["UPSC", "MPPSC"]
 ---
 
 The **Great Nicobar Island Development Project** plans four things on India's southernmost island:

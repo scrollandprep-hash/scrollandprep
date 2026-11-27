@@ -5,6 +5,7 @@ section: daily
 paper: "GS II · Federalism"
 summary: "How tax money gets split between the Centre and the states, in plain words."
 thumb_label: "Fin. Comm."
+exams: ["UPSC", "MPPSC"]
 ---
 
 The Finance Commission is a **constitutional body under Article 280**. The President sets one up every five years, or earlier if needed.

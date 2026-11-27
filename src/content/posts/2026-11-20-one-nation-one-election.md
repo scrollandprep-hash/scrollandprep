@@ -5,6 +5,7 @@ section: mains
 paper: "GS II"
 summary: "Arguments for and against, with committee references."
 thumb_label: "ONOE"
+exams: ["UPSC", "MPPSC"]
 ---
 
 **Background:** a High-Level Committee chaired by former President **Ram Nath Kovind** recommended simultaneous elections to the Lok Sabha and state assemblies in 2024. A Constitution Amendment Bill introduced in December 2024 was referred to a Joint Parliamentary Committee.

@@ -1,7 +1,7 @@
 {
   "site_name": "ScrollandPrep",
   "meta_description": "Your doomscroll just got smart. Exam-relevant news as 60-second Hindi reels and 3-minute reads for UPSC, State PCS, SSC, banking and judiciary aspirants.",
-  "hero_badge": "Now on Instagram · @scrollandprep",
+  "hero_badge": "New on Instagram · @scrollandprep",
   "hero_title": "Your doomscroll just got",
   "hero_highlight": "smart.",
   "hero_hindi": "स्क्रॉल करो, तैयारी करो।",
@@ -9,11 +9,6 @@
   "exams": "UPSC CSE · State PCS · SSC · Banking · Judiciary",
   "instagram_url": "https://www.instagram.com/scrollandprep/",
   "instagram_handle": "@scrollandprep",
-  "reels": [
-    { "tag": "GS II · Polity", "line": "Article 142", "highlight": "क्या है?", "caption": "Supreme Court ka \"complete justice\" power, 60 second mein." },
-    { "tag": "Economy", "line": "Repo rate badla toh", "highlight": "EMI kyun?", "caption": "RBI ka ek faisla, aapki jeb tak ka safar." },
-    { "tag": "GS I · Geography", "line": "El Niño ka asar", "highlight": "thali par", "caption": "Monsoon, kharif aur mehngai, ek reel mein." }
-  ],
   "promo_title": "Catch it in 60 seconds, in Hindi.",
   "promo_text": "Every story here starts as a reel. Follow @scrollandprep and let your feed do some revision for you.",
   "subscribe_title": "Join the smart scroll",
@@ -22,5 +17,45 @@
   "newsletter_email_field": "email",
   "newsletter_closed_message": "Email sign-ups open soon. Till then, follow @scrollandprep on Instagram.",
   "footer_tagline": "Your doomscroll just got smart.",
-  "contact_email": ""
+  "contact_email": "",
+  "exam_filters": [
+    "UPSC",
+    "MPPSC",
+    "SSC",
+    "Banking",
+    "Judiciary"
+  ],
+  "reels_title": "Watch it in 60 seconds",
+  "instagram_reels": [
+    {
+      "title": "Article 142 kya hai?",
+      "image": "/uploads/reels/sample-1.jpg",
+      "url": "https://www.instagram.com/scrollandprep/"
+    },
+    {
+      "title": "Repo rate in 60 seconds",
+      "image": "/uploads/reels/sample-2.jpg",
+      "url": "https://www.instagram.com/scrollandprep/"
+    },
+    {
+      "title": "El Niño ka asar",
+      "image": "/uploads/reels/sample-3.jpg",
+      "url": "https://www.instagram.com/scrollandprep/"
+    },
+    {
+      "title": "Great Nicobar explained",
+      "image": "/uploads/reels/sample-4.jpg",
+      "url": "https://www.instagram.com/scrollandprep/"
+    },
+    {
+      "title": "5 writs, yaad karo",
+      "image": "/uploads/reels/sample-5.jpg",
+      "url": "https://www.instagram.com/scrollandprep/"
+    },
+    {
+      "title": "One Nation One Election",
+      "image": "/uploads/reels/sample-6.jpg",
+      "url": "https://www.instagram.com/scrollandprep/"
+    }
+  ]
 }
