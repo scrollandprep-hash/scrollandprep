@@ -12,6 +12,8 @@ ScrollandPrep ("we", "us") runs this website and the Instagram page @scrollandpr
 - **Your email address**, only if you subscribe to our newsletter.
 - **Basic usage data** (pages visited, device and browser type), if we use privacy-friendly analytics.
 
+When you tap a reel to watch it on our site, it is loaded from Instagram, and Instagram (Meta) may set cookies and collect data under its own privacy policy. Nothing from Instagram loads until you tap a reel.
+
 We do not ask for or store payment details, government IDs or exam roll numbers.
 
 ## How we use it

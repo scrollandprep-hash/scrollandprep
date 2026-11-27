@@ -14,7 +14,7 @@ const reels = site.instagram_reels ?? [];
       </div>
       <div class="rs" tabindex="0" aria-label="Latest reels">
         {reels.map((r) => (
-          <a class="reel" href={r.url || site.instagram_url} target="_blank" rel="noopener">
+          <a class="reel" href={r.url || site.instagram_url} target="_blank" rel="noopener" data-title={r.title}>
             <div class="rimg">
               {r.image && <img src={r.image} alt="" loading="lazy">}
               <span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
@@ -28,6 +28,17 @@ const reels = site.instagram_reels ?? [];
   </section>
 )}
 
+<dialog class="player" aria-labelledby="player-title">
+  <div class="pl-card">
+    <div class="pl-head">
+      <h2 id="player-title"></h2>
+      <button type="button" class="pl-close" aria-label="Close">×</button>
+    </div>
+    <div class="pl-body"><p class="pl-loading">Loading reel…</p></div>
+    <a class="pl-out" href="#" target="_blank" rel="noopener">Open on Instagram →</a>
+  </div>
+</dialog>
+
 <script>
   const rs = document.querySelector<HTMLElement>('.rs');
   document.querySelectorAll<HTMLButtonElement>('.rnav button').forEach((b) => {
@@ -37,4 +48,59 @@ const reels = site.instagram_reels ?? [];
     if (e.key === 'ArrowRight') rs.scrollBy({ left: 220, behavior: 'smooth' });
     if (e.key === 'ArrowLeft') rs.scrollBy({ left: -220, behavior: 'smooth' });
   });
+
+  // Pop-up player: plays an Instagram reel on this page. Instagram's code loads only when someone taps a reel.
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.player');
+  const body = dlg?.querySelector<HTMLElement>('.pl-body');
+  const out = dlg?.querySelector<HTMLAnchorElement>('.pl-out');
+  const titleEl = dlg?.querySelector<HTMLElement>('#player-title');
+  const REEL = /^https:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/[^/?#]+/;
+  let scriptLoading: Promise<void> | null = null;
+
+  function loadEmbedScript(): Promise<void> {
+    const w = window as any;
+    if (w.instgrm) return Promise.resolve();
+    if (!scriptLoading) {
+      scriptLoading = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://www.instagram.com/embed.js';
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('embed failed'));
+        document.body.appendChild(s);
+      });
+    }
+    return scriptLoading;
+  }
+
+  function open(url: string, title: string) {
+    if (!dlg || !body || !out || !titleEl) return;
+    const clean = (url.match(REEL) || [url])[0] + '/';
+    titleEl.textContent = title;
+    out.href = url;
+    body.replaceChildren();
+    const bq = document.createElement('blockquote');
+    bq.className = 'instagram-media';
+    bq.setAttribute('data-instgrm-permalink', clean);
+    bq.setAttribute('data-instgrm-version', '14');
+    const a = document.createElement('a');
+    a.href = clean; a.textContent = 'Loading reel…'; a.target = '_blank'; a.rel = 'noopener';
+    bq.appendChild(a);
+    body.appendChild(bq);
+    dlg.showModal();
+    loadEmbedScript()
+      .then(() => (window as any).instgrm?.Embeds?.process())
+      .catch(() => { a.textContent = "Couldn't load the reel here. Open it on Instagram →"; });
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('a.reel').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (!REEL.test(a.href) || typeof HTMLDialogElement === 'undefined') return; // profile links etc. open normally
+      e.preventDefault();
+      open(a.href, a.dataset.title || '');
+    });
+  });
+  dlg?.querySelector('.pl-close')?.addEventListener('click', () => dlg.close());
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg?.addEventListener('close', () => body?.replaceChildren()); // stops playback
 </script>
