@@ -1,0 +1,168 @@
+# ScrollandPrep dashboard (Decap CMS).
+# Your team logs in at yoursite.com/admin with the email they were invited with.
+# Every "Publish" saves a file to GitHub, and Netlify rebuilds the site in a minute or two.
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Lets you try the dashboard on your own computer: run `npx decap-server` and `npm run dev`.
+local_backend: true
+
+site_url: https://scrollandprep.netlify.app
+display_url: https://scrollandprep.netlify.app
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+# Posts are saved straight to the site. Switch to "editorial_workflow" if you want drafts to be reviewed before going live.
+publish_mode: simple
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+
+collections:
+  - name: daily
+    label: "Daily Scroll"
+    label_singular: "Daily Scroll story"
+    description: "Today's exam-relevant news, explained in three minutes."
+    folder: src/content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter: { field: section, value: daily }
+    summary: "{{title}} · {{date | date('DD MMM YYYY')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: "Section", name: "section", widget: "hidden", default: "daily" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish date", name: "date", widget: "datetime", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Posts with a future date stay hidden until the next site update after that time." }
+      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "Shown as a small tag, e.g. GS II · Polity" }
+      - { label: "One-line summary", name: "summary", widget: "text", required: false, hint: "Shown under the title on cards and used for Google and WhatsApp previews." }
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. Without an image, the card shows a coloured block with the card label below." }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "Describe the image for screen readers and Google." }
+      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words drawn on the card when there's no image, e.g. Art. 142" }
+      - { label: "Instagram reel link", name: "reel", widget: "string", required: false, hint: "Paste the reel URL to show a 'Watch the reel' button." }
+      - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
+      - { label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Article", name: "body", widget: "markdown" }
+
+  - name: prelims
+    label: "Prelims Pointers"
+    label_singular: "Prelims Pointer"
+    description: "Short fact-packed posts. Shown as a list."
+    folder: src/content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter: { field: section, value: prelims }
+    summary: "{{title}} · {{date | date('DD MMM YYYY')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: "Section", name: "section", widget: "hidden", default: "prelims" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish date", name: "date", widget: "datetime", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Posts with a future date stay hidden until the next site update after that time." }
+      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "Shown as a small tag, e.g. GS II · Polity" }
+      - { label: "One-line summary", name: "summary", widget: "text", required: false, hint: "Shown under the title on cards and used for Google and WhatsApp previews." }
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. Without an image, the card shows a coloured block with the card label below." }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "Describe the image for screen readers and Google." }
+      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words drawn on the card when there's no image, e.g. Art. 142" }
+      - { label: "Instagram reel link", name: "reel", widget: "string", required: false, hint: "Paste the reel URL to show a 'Watch the reel' button." }
+      - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
+      - { label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Article", name: "body", widget: "markdown" }
+
+  - name: mains
+    label: "Mains Angle"
+    label_singular: "Mains Angle post"
+    description: "News turned into answer frameworks."
+    folder: src/content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter: { field: section, value: mains }
+    summary: "{{title}} · {{date | date('DD MMM YYYY')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: "Section", name: "section", widget: "hidden", default: "mains" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish date", name: "date", widget: "datetime", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Posts with a future date stay hidden until the next site update after that time." }
+      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "Shown as a small tag, e.g. GS II · Polity" }
+      - { label: "One-line summary", name: "summary", widget: "text", required: false, hint: "Shown under the title on cards and used for Google and WhatsApp previews." }
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. Without an image, the card shows a coloured block with the card label below." }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "Describe the image for screen readers and Google." }
+      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words drawn on the card when there's no image, e.g. Art. 142" }
+      - { label: "Instagram reel link", name: "reel", widget: "string", required: false, hint: "Paste the reel URL to show a 'Watch the reel' button." }
+      - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
+      - { label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Article", name: "body", widget: "markdown" }
+
+  - name: visuals
+    label: "Visual Notes"
+    label_singular: "Visual Note"
+    description: "Infographics. Upload the visual as the cover image; the text below it is optional."
+    folder: src/content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter: { field: section, value: visuals }
+    summary: "{{title}} · {{date | date('DD MMM YYYY')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: "Section", name: "section", widget: "hidden", default: "visuals" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish date", name: "date", widget: "datetime", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Posts with a future date stay hidden until the next site update after that time." }
+      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "Shown as a small tag, e.g. GS II · Polity" }
+      - { label: "One-line summary", name: "summary", widget: "text", required: false, hint: "Shown under the title on cards and used for Google and WhatsApp previews." }
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. Without an image, the card shows a coloured block with the card label below." }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "Describe the image for screen readers and Google." }
+      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words drawn on the card when there's no image, e.g. Art. 142" }
+      - { label: "Instagram reel link", name: "reel", widget: "string", required: false, hint: "Paste the reel URL to show a 'Watch the reel' button." }
+      - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
+      - { label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Article", name: "body", widget: "markdown" }
+
+  - name: pages
+    label: "Pages"
+    description: "Privacy Policy, Terms and Grievance Redressal."
+    files:
+      - { label: "Privacy Policy", name: "privacy", file: "src/content/pages/privacy.md", fields: [ { label: "Title", name: "title", widget: "string" }, { label: "Description", name: "description", widget: "string", required: false }, { label: "Body", name: "body", widget: "markdown" } ] }
+      - { label: "Terms of Service", name: "terms", file: "src/content/pages/terms.md", fields: [ { label: "Title", name: "title", widget: "string" }, { label: "Description", name: "description", widget: "string", required: false }, { label: "Body", name: "body", widget: "markdown" } ] }
+      - { label: "Grievance Redressal", name: "grievance", file: "src/content/pages/grievance.md", fields: [ { label: "Title", name: "title", widget: "string" }, { label: "Description", name: "description", widget: "string", required: false }, { label: "Body", name: "body", widget: "markdown" } ] }
+
+  - name: settings
+    label: "Site settings"
+    description: "Homepage text, reels in the phone, Instagram and newsletter."
+    editor: { preview: false }
+    files:
+      - label: "Homepage and site text"
+        name: "site"
+        file: "src/data/site.json"
+        fields:
+          - { label: "Site name", name: "site_name", widget: "string" }
+          - { label: "Google description", name: "meta_description", widget: "text", hint: "About 150 characters. Shown in Google results." }
+          - { label: "Hero badge", name: "hero_badge", widget: "string", required: false }
+          - { label: "Hero title", name: "hero_title", widget: "string" }
+          - { label: "Hero title: underlined word", name: "hero_highlight", widget: "string" }
+          - { label: "Hindi line", name: "hero_hindi", widget: "string", required: false }
+          - { label: "Hero paragraph", name: "hero_lead", widget: "text" }
+          - { label: "Exams line", name: "exams", widget: "string", required: false }
+          - { label: "Instagram link", name: "instagram_url", widget: "string" }
+          - { label: "Instagram handle", name: "instagram_handle", widget: "string" }
+          - label: "Reels in the phone"
+            name: "reels"
+            widget: "list"
+            summary: "{{fields.line}} {{fields.highlight}}"
+            fields:
+              - { label: "Tag", name: "tag", widget: "string", required: false }
+              - { label: "Headline", name: "line", widget: "string" }
+              - { label: "Highlighted words", name: "highlight", widget: "string", required: false }
+              - { label: "Caption", name: "caption", widget: "string", required: false }
+          - { label: "Instagram banner title", name: "promo_title", widget: "string" }
+          - { label: "Instagram banner text", name: "promo_text", widget: "text" }
+          - { label: "Subscribe box title", name: "subscribe_title", widget: "string" }
+          - { label: "Subscribe box text", name: "subscribe_text", widget: "text" }
+          - { label: "Newsletter form URL", name: "newsletter_form_url", widget: "string", required: false, hint: "Leave empty until you connect Brevo, Mailchimp or similar. Paste the form's 'action' URL here." }
+          - { label: "Newsletter email field name", name: "newsletter_email_field", widget: "string", default: "email", hint: "Usually 'email' or 'EMAIL'. Your newsletter provider's embed code shows it." }
+          - { label: "Message when sign-ups are closed", name: "newsletter_closed_message", widget: "string" }
+          - { label: "Footer tagline", name: "footer_tagline", widget: "string" }
+          - { label: "Contact email", name: "contact_email", widget: "string", required: false }

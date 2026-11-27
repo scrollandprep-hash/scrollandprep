@@ -1,0 +1,11 @@
+---
+import { fmtDate, postUrl, type Post } from '../lib/content';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const d = post.data;
+---
+<a class="row" href={postUrl(post)}>
+  <h3>{d.title}</h3>
+  {d.summary && <p>{d.summary}</p>}
+  <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+</a>

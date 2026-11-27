@@ -1,0 +1,13 @@
+---
+import Thumb from './Thumb.astro';
+import { fmtDate, postUrl, type Post } from '../lib/content';
+interface Props { post: Post; tall?: boolean; showSummary?: boolean; }
+const { post, tall = false, showSummary = true } = Astro.props;
+const d = post.data;
+---
+<a class="card" href={postUrl(post)}>
+  <Thumb post={post} tall={tall} />
+  <div class="meta"><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>{d.paper && <span class="pill">{d.paper}</span>}</div>
+  <h3><span>{d.title}</span></h3>
+  {showSummary && d.summary && <p>{d.summary}</p>}
+</a>

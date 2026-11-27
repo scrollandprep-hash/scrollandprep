@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Row from '../components/Row.astro';
+import Phone from '../components/Phone.astro';
+import Subscribe from '../components/Subscribe.astro';
+import site from '../data/site.json';
+import { getPosts, SECTIONS, fmtDate, postUrl } from '../lib/content';
+
+const all = await getPosts();
+const by = (s: string, n: number) => all.filter((p) => p.data.section === s).slice(0, n);
+const daily = by('daily', 4);
+const prelims = by('prelims', 3);
+const mains = by('mains', 4);
+const visuals = by('visuals', 4);
+const saved = all.filter((p) => p.data.pinned).slice(0, 3);
+---
+<Base>
+  <section class="hero band">
+    <div class="wrap hg">
+      <div>
+        {site.hero_badge && <span class="badge"><i></i> {site.hero_badge}</span>}
+        <h1>{site.hero_title} <em>{site.hero_highlight}</em></h1>
+        {site.hero_hindi && <p class="hi" lang="hi">{site.hero_hindi}</p>}
+        <p class="lead">{site.hero_lead}</p>
+        <Subscribe id="e1" />
+        {site.exams && <div class="exams"><b>Built for</b> {site.exams}</div>}
+      </div>
+      <Phone />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sh"><h2>{SECTIONS.daily.name}</h2><a href="/daily/">View all →</a></div>
+      {daily.length ? <div class="grid4">{daily.map((p) => <Card post={p} />)}</div> : <p class="empty">New stories are on their way.</p>}
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sh"><h2>{SECTIONS.prelims.name}</h2><a href="/prelims/">View all →</a></div>
+      <p class="sub">{SECTIONS.prelims.blurb}</p>
+      {prelims.length ? <div>{prelims.map((p) => <Row post={p} />)}</div> : <p class="empty">Pointers coming soon.</p>}
+    </div>
+  </section>
+
+  {saved.length > 0 && (
+    <section class="band">
+      <div class="wrap">
+        <div class="sh"><h2>Most Saved</h2></div>
+        <div class="grid3">
+          {saved.map((p, i) => (
+            <a class="card" href={postUrl(p)}>
+              <div class="num">{i + 1}</div>
+              <h3><span>{p.data.title}</span></h3>
+              {p.data.summary && <p>{p.data.summary}</p>}
+              <div class="meta"><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band" style={saved.length ? 'padding-top:0' : undefined}>
+    <div class="wrap promo">
+      <div>
+        <h2>{site.promo_title}</h2>
+        <p>{site.promo_text}</p>
+        <div class="strip" aria-hidden="true">
+          <span style="background:#ffd60a"></span><span style="background:#1f4bff"></span><span style="background:#e8364f"></span><span style="background:#13a26b"></span><span style="background:#ff8a00"></span>
+        </div>
+      </div>
+      <a class="btn" href={site.instagram_url} target="_blank" rel="noopener">Follow on Instagram →</a>
+    </div>
+  </section>
+
+  <section class="subs band">
+    <div class="wrap">
+      <h2>{site.subscribe_title}</h2>
+      <p>{site.subscribe_text}</p>
+      <Subscribe id="e2" />
+      <a class="x" href={site.instagram_url} target="_blank" rel="noopener">Or follow us on Instagram {site.instagram_handle}</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sh"><h2>{SECTIONS.mains.name}</h2><a href="/mains/">View all →</a></div>
+      <p class="sub">{SECTIONS.mains.blurb}</p>
+      {mains.length ? <div class="grid4">{mains.map((p) => <Card post={p} />)}</div> : <p class="empty">Mains answers coming soon.</p>}
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sh"><h2>{SECTIONS.visuals.name}</h2><a href="/visuals/">See all →</a></div>
+      {visuals.length ? <div class="grid4">{visuals.map((p) => <Card post={p} tall showSummary={false} />)}</div> : <p class="empty">Visual notes coming soon.</p>}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import site from '../../data/site.json';
+import { getPosts, SECTIONS, fmtDate, type Post } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props as { post: Post; posts: Post[] };
+const d = post.data;
+const { Content } = await render(post);
+const sec = SECTIONS[d.section];
+const more = posts.filter((p) => p.id !== post.id && p.data.section === d.section).slice(0, 4);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const wa = `https://wa.me/?text=${encodeURIComponent(`${d.title} ${url}`)}`;
+const tg = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(d.title)}`;
+---
+<Base title={d.title} description={d.summary} image={d.image} type="article">
+  <article class="band">
+    <div class="narrow">
+      <header class="art-head">
+        <div class="meta"><a href={`/${d.section}/`} class="pill">{sec.name}</a>{d.paper && <span class="pill">{d.paper}</span>}<time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time></div>
+        <h1>{d.title}</h1>
+        {d.summary && <p class="lede">{d.summary}</p>}
+      </header>
+      {d.image && <div class="art-img"><img src={d.image} alt={d.image_alt || d.title}></div>}
+      <div class="prose"><Content /></div>
+      {d.reel && (
+        <div class="reel-cta">
+          <p>Prefer it in 60 seconds? Watch the reel.</p>
+          <a class="btn" href={d.reel} target="_blank" rel="noopener">Watch on Instagram →</a>
+        </div>
+      )}
+      <div class="share">
+        <a href={wa} target="_blank" rel="noopener">Share on WhatsApp</a>
+        <a href={tg} target="_blank" rel="noopener">Share on Telegram</a>
+        <button type="button" class="copy" data-url={url}>Copy link</button>
+      </div>
+    </div>
+  </article>
+
+  <section class="subs band">
+    <div class="wrap">
+      <h2>{site.subscribe_title}</h2>
+      <p>{site.subscribe_text}</p>
+      <Subscribe id="e3" />
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="band">
+      <div class="wrap">
+        <div class="sh"><h2>More from {sec.name}</h2><a href={`/${d.section}/`}>View all →</a></div>
+        <div class="grid4">{more.map((p) => <Card post={p} tall={d.section === 'visuals'} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.copy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.url || location.href); b.textContent = 'Link copied'; }
+      catch { b.textContent = 'Copy failed'; }
+    });
+  });
+</script>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><rect width="800" height="1000" fill="#ffd60a"/>
+<text x="48" y="96" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="50" fill="#141414">Five writs,</text>
+<text x="48" y="152" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="50" fill="#141414">five questions</text>
+<rect x="48" y="190" width="704" height="133" rx="12" fill="#fff"/><rect x="48" y="190" width="90" height="133" rx="12" fill="#1f4bff"/>
+<text x="93" y="272" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#fff">1</text>
+<text x="160" y="250" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="32" fill="#141414">Habeas corpus</text>
+<text x="160" y="288" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#444">Is this person lawfully detained?</text>
+<rect x="48" y="337" width="704" height="133" rx="12" fill="#fff"/><rect x="48" y="337" width="90" height="133" rx="12" fill="#e8364f"/>
+<text x="93" y="419" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#fff">2</text>
+<text x="160" y="397" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="32" fill="#141414">Mandamus</text>
+<text x="160" y="435" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#444">Will you do your public duty?</text>
+<rect x="48" y="484" width="704" height="133" rx="12" fill="#fff"/><rect x="48" y="484" width="90" height="133" rx="12" fill="#13a26b"/>
+<text x="93" y="566" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#fff">3</text>
+<text x="160" y="544" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="32" fill="#141414">Prohibition</text>
+<text x="160" y="582" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#444">Is this case beyond your power?</text>
+<rect x="48" y="630" width="704" height="133" rx="12" fill="#fff"/><rect x="48" y="630" width="90" height="133" rx="12" fill="#ff8a00"/>
+<text x="93" y="713" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#fff">4</text>
+<text x="160" y="691" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="32" fill="#141414">Certiorari</text>
+<text x="160" y="729" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#444">Was that order lawful?</text>
+<rect x="48" y="777" width="704" height="133" rx="12" fill="#fff"/><rect x="48" y="777" width="90" height="133" rx="12" fill="#7a3cff"/>
+<text x="93" y="860" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#fff">5</text>
+<text x="160" y="838" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="32" fill="#141414">Quo warranto</text>
+<text x="160" y="876" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#444">By what authority do you hold office?</text>
+<text x="48" y="964" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#141414">@scrollandprep</text></svg>

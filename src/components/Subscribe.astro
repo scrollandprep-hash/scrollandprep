@@ -1,0 +1,26 @@
+---
+import site from '../data/site.json';
+interface Props { id: string; }
+const { id } = Astro.props;
+const action = site.newsletter_form_url?.trim();
+---
+<form class="sf" method="post" action={action || undefined} target={action ? '_blank' : undefined} data-open={action ? '1' : '0'} data-closed={site.newsletter_closed_message}>
+  <label class="sr" for={id}>Email</label>
+  <input id={id} type="email" name={site.newsletter_email_field || 'email'} placeholder="Your email" autocomplete="email" required>
+  <button type="submit">Subscribe</button>
+</form>
+<p class="msg" aria-live="polite"></p>
+
+<script>
+  // Until a newsletter service is connected in the dashboard, show a friendly message instead of submitting.
+  document.querySelectorAll<HTMLFormElement>('form.sf').forEach((f) => {
+    if (f.dataset.bound) return;
+    f.dataset.bound = '1';
+    f.addEventListener('submit', (e) => {
+      const msg = f.nextElementSibling as HTMLElement | null;
+      if (f.dataset.open === '1') { if (msg) msg.textContent = 'Check your inbox to confirm your subscription.'; return; }
+      e.preventDefault();
+      if (msg) msg.textContent = f.dataset.closed || '';
+    });
+  });
+</script>

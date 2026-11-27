@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search every ScrollandPrep story, pointer and visual note.">
+  <section class="band">
+    <div class="narrow">
+      <div class="sh"><h1>Search</h1></div>
+      <label class="sr" for="q">Search stories</label>
+      <input id="q" class="search" type="search" placeholder="Try “Article 142” or “monsoon”" autocomplete="off">
+      <p class="sub" id="count" aria-live="polite" style="margin:0 0 8px"></p>
+      <div id="results"></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type Item = { t: string; s: string; p: string; sec: string; d: string; u: string; b: string };
+  const q = document.getElementById('q') as HTMLInputElement;
+  const out = document.getElementById('results') as HTMLElement;
+  const count = document.getElementById('count') as HTMLElement;
+  let items: Item[] = [];
+
+  const row = (it: Item) => {
+    const a = document.createElement('a');
+    a.className = 'row'; a.href = it.u;
+    const h = document.createElement('h3'); h.textContent = it.t;
+    const p = document.createElement('p'); p.textContent = it.s || it.sec;
+    const t = document.createElement('time'); t.textContent = it.d;
+    a.append(h, p, t);
+    return a;
+  };
+
+  const run = () => {
+    const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const params = new URLSearchParams(location.search);
+    if (words.length) params.set('q', q.value.trim()); else params.delete('q');
+    history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+    const hits = words.length
+      ? items.filter((it) => { const hay = `${it.t} ${it.s} ${it.p} ${it.sec} ${it.b}`.toLowerCase(); return words.every((w) => hay.includes(w)); })
+      : items.slice(0, 10);
+    out.replaceChildren(...hits.slice(0, 50).map(row));
+    count.textContent = words.length ? `${hits.length} result${hits.length === 1 ? '' : 's'}` : 'Latest stories';
+  };
+
+  q.value = new URLSearchParams(location.search).get('q') ?? '';
+  fetch('/search.json').then((r) => r.json()).then((data: Item[]) => { items = data; run(); })
+    .catch(() => { count.textContent = 'Search is unavailable right now.'; });
+  q.addEventListener('input', run);
+  q.focus();
+</script>

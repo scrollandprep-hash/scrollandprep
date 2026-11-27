@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Row from '../../components/Row.astro';
+import { getPosts, SECTIONS, SECTION_KEYS, type Post, type SectionKey } from '../../lib/content';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const out = [];
+  for (const section of SECTION_KEYS) {
+    const posts = await getPosts(section);
+    out.push(...paginate(posts, { pageSize: 12, params: { section } }));
+  }
+  return out;
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<Post> };
+const section = Astro.params.section as SectionKey;
+const info = SECTIONS[section];
+const asRows = section === 'prelims';
+---
+<Base title={page.currentPage > 1 ? `${info.name} · Page ${page.currentPage}` : info.name} description={info.blurb}>
+  <section class="band">
+    <div class="wrap">
+      <div class="sh"><h1>{info.name}</h1></div>
+      <p class="sub">{info.blurb}</p>
+      {page.data.length === 0 && <p class="empty">Nothing here yet. Check back tomorrow.</p>}
+      {asRows
+        ? <div>{page.data.map((p) => <Row post={p} />)}</div>
+        : <div class="grid4">{page.data.map((p) => <Card post={p} tall={section === 'visuals'} showSummary={section !== 'visuals'} />)}</div>}
+      {(page.url.prev || page.url.next) && (
+        <nav class="pager" aria-label="Pages">
+          {page.url.prev ? <a href={page.url.prev}>← Newer</a> : <span></span>}
+          {page.url.next ? <a href={page.url.next}>Older →</a> : <span></span>}
+        </nav>
+      )}
+    </div>
+  </section>
+</Base>

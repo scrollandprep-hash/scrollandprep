@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { SECTIONS, SECTION_KEYS } from '../lib/content';
+
+interface Props { title?: string; description?: string; image?: string; type?: string; }
+const { title, description = site.meta_description, image, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.site_name}` : `${site.site_name} · ${site.hero_title} ${site.hero_highlight}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content={type}>
+  <meta property="og:url" content={canonical}>
+  {ogImage && <meta property="og:image" content={ogImage}>}
+  <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title={site.site_name} href="/rss.xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script is:inline>
+    // Dashboard invites and password resets land on the homepage with a token: send them to /admin.
+    if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+      location.replace('/admin/' + location.hash);
+    }
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="hd">
+      <a class="logo" href="/" aria-label={`${site.site_name} home`}>Scroll<span>&amp;Prep</span></a>
+      <nav class="nav" aria-label="Main">
+        {SECTION_KEYS.map((k) => (
+          <a href={`/${k}/`} aria-current={path.startsWith(`/${k}`) ? 'page' : undefined}>{SECTIONS[k].name}</a>
+        ))}
+        <a href="/search/" aria-current={path.startsWith('/search') ? 'page' : undefined}>Search</a>
+        <a class="ig" href={site.instagram_url} target="_blank" rel="noopener">Watch reels</a>
+      </nav>
+    </div>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="site-foot band">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a class="logo" href="/">Scroll<span>&amp;Prep</span></a>
+          <p class="tl">{site.footer_tagline}</p>
+        </div>
+        <div>
+          <h4>Read</h4>
+          <ul>{SECTION_KEYS.map((k) => <li><a href={`/${k}/`}>{SECTIONS[k].name}</a></li>)}<li><a href="/rss.xml">RSS feed</a></li></ul>
+        </div>
+        <div>
+          <h4>Contact us</h4>
+          <ul>
+            {site.contact_email && <li><a href={`mailto:${site.contact_email}`}>{site.contact_email}</a></li>}
+            <li><a href={site.instagram_url} target="_blank" rel="noopener">DM {site.instagram_handle}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our information</h4>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/grievance/">Grievance Redressal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fine"><span>Made with care in India</span><span>{site.site_name} © {year}. All rights reserved.</span></div>
+    </div>
+  </footer>
+</body>
+</html>
