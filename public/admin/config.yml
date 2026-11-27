@@ -38,16 +38,21 @@ collections:
     fields:
       - { label: "Section", name: "section", widget: "hidden", default: "daily" }
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish date", name: "date", widget: "datetime", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Posts with a future date stay hidden until the next site update after that time." }
-      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "Shown as a small tag, e.g. GS II · Polity" }
-      - { label: "One-line summary", name: "summary", widget: "text", required: false, hint: "Shown under the title on cards and used for Google and WhatsApp previews." }
-      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. Without an image, the card shows a coloured block with the card label below." }
-      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "Describe the image for screen readers and Google." }
-      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words drawn on the card when there's no image, e.g. Art. 142" }
-      - { label: "Instagram reel link", name: "reel", widget: "string", required: false, hint: "Paste the reel URL to show a 'Watch the reel' button." }
+      - { label: "One-line summary", name: "summary", widget: "string", required: false, hint: "Shown under the title on cards and in WhatsApp/Google previews." }
+      - label: "Article"
+        name: "body"
+        widget: "markdown"
+        modes: ["rich_text"]
+        buttons: ["bold", "italic", "link", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list"]
+        editor_components: ["image"]
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "For Visual Notes, upload the visual here." }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "One line describing the image, for Google and screen readers." }
+      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "e.g. GS II · Polity" }
+      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words shown on the card when there's no cover image, e.g. Art. 142" }
+      - { label: "Instagram reel link", name: "reel", widget: "string", required: false }
+      - { label: "Publish date", name: "date", widget: "datetime", default: "{{now}}", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ" }
       - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
-      - { label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false }
-      - { label: "Article", name: "body", widget: "markdown" }
+      - { label: "Hide from site (draft)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: prelims
     label: "Prelims Pointers"
@@ -62,16 +67,21 @@ collections:
     fields:
       - { label: "Section", name: "section", widget: "hidden", default: "prelims" }
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish date", name: "date", widget: "datetime", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Posts with a future date stay hidden until the next site update after that time." }
-      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "Shown as a small tag, e.g. GS II · Polity" }
-      - { label: "One-line summary", name: "summary", widget: "text", required: false, hint: "Shown under the title on cards and used for Google and WhatsApp previews." }
-      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. Without an image, the card shows a coloured block with the card label below." }
-      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "Describe the image for screen readers and Google." }
-      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words drawn on the card when there's no image, e.g. Art. 142" }
-      - { label: "Instagram reel link", name: "reel", widget: "string", required: false, hint: "Paste the reel URL to show a 'Watch the reel' button." }
+      - { label: "One-line summary", name: "summary", widget: "string", required: false, hint: "Shown under the title on cards and in WhatsApp/Google previews." }
+      - label: "Article"
+        name: "body"
+        widget: "markdown"
+        modes: ["rich_text"]
+        buttons: ["bold", "italic", "link", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list"]
+        editor_components: ["image"]
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "For Visual Notes, upload the visual here." }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "One line describing the image, for Google and screen readers." }
+      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "e.g. GS II · Polity" }
+      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words shown on the card when there's no cover image, e.g. Art. 142" }
+      - { label: "Instagram reel link", name: "reel", widget: "string", required: false }
+      - { label: "Publish date", name: "date", widget: "datetime", default: "{{now}}", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ" }
       - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
-      - { label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false }
-      - { label: "Article", name: "body", widget: "markdown" }
+      - { label: "Hide from site (draft)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: mains
     label: "Mains Angle"
@@ -86,16 +96,21 @@ collections:
     fields:
       - { label: "Section", name: "section", widget: "hidden", default: "mains" }
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish date", name: "date", widget: "datetime", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Posts with a future date stay hidden until the next site update after that time." }
-      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "Shown as a small tag, e.g. GS II · Polity" }
-      - { label: "One-line summary", name: "summary", widget: "text", required: false, hint: "Shown under the title on cards and used for Google and WhatsApp previews." }
-      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. Without an image, the card shows a coloured block with the card label below." }
-      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "Describe the image for screen readers and Google." }
-      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words drawn on the card when there's no image, e.g. Art. 142" }
-      - { label: "Instagram reel link", name: "reel", widget: "string", required: false, hint: "Paste the reel URL to show a 'Watch the reel' button." }
+      - { label: "One-line summary", name: "summary", widget: "string", required: false, hint: "Shown under the title on cards and in WhatsApp/Google previews." }
+      - label: "Article"
+        name: "body"
+        widget: "markdown"
+        modes: ["rich_text"]
+        buttons: ["bold", "italic", "link", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list"]
+        editor_components: ["image"]
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "For Visual Notes, upload the visual here." }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "One line describing the image, for Google and screen readers." }
+      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "e.g. GS II · Polity" }
+      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words shown on the card when there's no cover image, e.g. Art. 142" }
+      - { label: "Instagram reel link", name: "reel", widget: "string", required: false }
+      - { label: "Publish date", name: "date", widget: "datetime", default: "{{now}}", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ" }
       - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
-      - { label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false }
-      - { label: "Article", name: "body", widget: "markdown" }
+      - { label: "Hide from site (draft)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: visuals
     label: "Visual Notes"
@@ -110,16 +125,21 @@ collections:
     fields:
       - { label: "Section", name: "section", widget: "hidden", default: "visuals" }
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish date", name: "date", widget: "datetime", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Posts with a future date stay hidden until the next site update after that time." }
-      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "Shown as a small tag, e.g. GS II · Polity" }
-      - { label: "One-line summary", name: "summary", widget: "text", required: false, hint: "Shown under the title on cards and used for Google and WhatsApp previews." }
-      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. Without an image, the card shows a coloured block with the card label below." }
-      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "Describe the image for screen readers and Google." }
-      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words drawn on the card when there's no image, e.g. Art. 142" }
-      - { label: "Instagram reel link", name: "reel", widget: "string", required: false, hint: "Paste the reel URL to show a 'Watch the reel' button." }
+      - { label: "One-line summary", name: "summary", widget: "string", required: false, hint: "Shown under the title on cards and in WhatsApp/Google previews." }
+      - label: "Article"
+        name: "body"
+        widget: "markdown"
+        modes: ["rich_text"]
+        buttons: ["bold", "italic", "link", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list"]
+        editor_components: ["image"]
+      - { label: "Cover image", name: "image", widget: "image", required: false, hint: "For Visual Notes, upload the visual here." }
+      - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "One line describing the image, for Google and screen readers." }
+      - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "e.g. GS II · Polity" }
+      - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words shown on the card when there's no cover image, e.g. Art. 142" }
+      - { label: "Instagram reel link", name: "reel", widget: "string", required: false }
+      - { label: "Publish date", name: "date", widget: "datetime", default: "{{now}}", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ" }
       - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
-      - { label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false }
-      - { label: "Article", name: "body", widget: "markdown" }
+      - { label: "Hide from site (draft)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: pages
     label: "Pages"
