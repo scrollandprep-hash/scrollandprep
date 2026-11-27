@@ -11,7 +11,7 @@ local_backend: true
 
 site_url: https://scrollandprep.netlify.app
 display_url: https://scrollandprep.netlify.app
-logo_url: /favicon.svg
+logo_url: /logo.png
 
 media_folder: public/uploads
 public_folder: /uploads
@@ -47,11 +47,12 @@ collections:
         editor_components: ["image"]
       - { label: "Cover image", name: "image", widget: "image", required: false, hint: "For Visual Notes, upload the visual here." }
       - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "One line describing the image, for Google and screen readers." }
+      - { label: "Exams", name: "exams", widget: "select", multiple: true, required: false, options: ["UPSC", "MPPSC", "SSC", "Banking", "Judiciary"], hint: "Which exam filters show this post. Leave empty to show it for every exam." }
       - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "e.g. GS II · Polity" }
       - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words shown on the card when there's no cover image, e.g. Art. 142" }
       - { label: "Instagram reel link", name: "reel", widget: "string", required: false }
       - { label: "Publish date", name: "date", widget: "datetime", default: "{{now}}", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ" }
-      - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
+      - { label: "Today's top story", name: "featured", widget: "boolean", default: false, required: false, hint: "Daily Scroll only. The newest ticked post is shown big at the top of the homepage." }
       - { label: "Hide from site (draft)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: prelims
@@ -76,11 +77,11 @@ collections:
         editor_components: ["image"]
       - { label: "Cover image", name: "image", widget: "image", required: false, hint: "For Visual Notes, upload the visual here." }
       - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "One line describing the image, for Google and screen readers." }
+      - { label: "Exams", name: "exams", widget: "select", multiple: true, required: false, options: ["UPSC", "MPPSC", "SSC", "Banking", "Judiciary"], hint: "Which exam filters show this post. Leave empty to show it for every exam." }
       - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "e.g. GS II · Polity" }
       - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words shown on the card when there's no cover image, e.g. Art. 142" }
       - { label: "Instagram reel link", name: "reel", widget: "string", required: false }
       - { label: "Publish date", name: "date", widget: "datetime", default: "{{now}}", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ" }
-      - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
       - { label: "Hide from site (draft)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: mains
@@ -105,11 +106,11 @@ collections:
         editor_components: ["image"]
       - { label: "Cover image", name: "image", widget: "image", required: false, hint: "For Visual Notes, upload the visual here." }
       - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "One line describing the image, for Google and screen readers." }
+      - { label: "Exams", name: "exams", widget: "select", multiple: true, required: false, options: ["UPSC", "MPPSC", "SSC", "Banking", "Judiciary"], hint: "Which exam filters show this post. Leave empty to show it for every exam." }
       - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "e.g. GS II · Polity" }
       - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words shown on the card when there's no cover image, e.g. Art. 142" }
       - { label: "Instagram reel link", name: "reel", widget: "string", required: false }
       - { label: "Publish date", name: "date", widget: "datetime", default: "{{now}}", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ" }
-      - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
       - { label: "Hide from site (draft)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: visuals
@@ -134,11 +135,11 @@ collections:
         editor_components: ["image"]
       - { label: "Cover image", name: "image", widget: "image", required: false, hint: "For Visual Notes, upload the visual here." }
       - { label: "Image description", name: "image_alt", widget: "string", required: false, hint: "One line describing the image, for Google and screen readers." }
+      - { label: "Exams", name: "exams", widget: "select", multiple: true, required: false, options: ["UPSC", "MPPSC", "SSC", "Banking", "Judiciary"], hint: "Which exam filters show this post. Leave empty to show it for every exam." }
       - { label: "GS paper / topic", name: "paper", widget: "string", required: false, hint: "e.g. GS II · Polity" }
       - { label: "Card label", name: "thumb_label", widget: "string", required: false, hint: "2–3 words shown on the card when there's no cover image, e.g. Art. 142" }
       - { label: "Instagram reel link", name: "reel", widget: "string", required: false }
       - { label: "Publish date", name: "date", widget: "datetime", default: "{{now}}", date_format: "DD MMM YYYY", time_format: "hh:mm A", format: "YYYY-MM-DDTHH:mm:ssZ" }
-      - { label: "Show in Most Saved", name: "pinned", widget: "boolean", default: false, required: false }
       - { label: "Hide from site (draft)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: pages
@@ -162,23 +163,22 @@ collections:
           - { label: "Google description", name: "meta_description", widget: "text", hint: "About 150 characters. Shown in Google results." }
           - { label: "Hero badge", name: "hero_badge", widget: "string", required: false }
           - { label: "Hero title", name: "hero_title", widget: "string" }
-          - { label: "Hero title: underlined word", name: "hero_highlight", widget: "string" }
+          - { label: "Hero title: word in red", name: "hero_highlight", widget: "string" }
           - { label: "Hindi line", name: "hero_hindi", widget: "string", required: false }
           - { label: "Hero paragraph", name: "hero_lead", widget: "text" }
-          - { label: "Exams line", name: "exams", widget: "string", required: false }
           - { label: "Instagram link", name: "instagram_url", widget: "string" }
           - { label: "Instagram handle", name: "instagram_handle", widget: "string" }
-          - label: "Reels in the phone"
-            name: "reels"
+          - { label: "Reels strip title", name: "reels_title", widget: "string", default: "Watch it in 60 seconds" }
+          - label: "Reels strip"
+            name: "instagram_reels"
             widget: "list"
-            summary: "{{fields.line}} {{fields.highlight}}"
+            hint: "Newest first. Upload each reel's cover image and paste its Instagram link."
+            summary: "{{fields.title}}"
             fields:
-              - { label: "Tag", name: "tag", widget: "string", required: false }
-              - { label: "Headline", name: "line", widget: "string" }
-              - { label: "Highlighted words", name: "highlight", widget: "string", required: false }
-              - { label: "Caption", name: "caption", widget: "string", required: false }
-          - { label: "Instagram banner title", name: "promo_title", widget: "string" }
-          - { label: "Instagram banner text", name: "promo_text", widget: "text" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Cover image", name: "image", widget: "image", media_folder: "/public/uploads/reels", public_folder: "/uploads/reels" }
+              - { label: "Reel link", name: "url", widget: "string" }
+          - { label: "Exam filter chips", name: "exam_filters", widget: "list", hint: "If you add an exam here, also add it to the Exams options in the dashboard (ask your developer)." }
           - { label: "Subscribe box title", name: "subscribe_title", widget: "string" }
           - { label: "Subscribe box text", name: "subscribe_text", widget: "text" }
           - { label: "Newsletter form URL", name: "newsletter_form_url", widget: "string", required: false, hint: "Leave empty until you connect Brevo, Mailchimp or similar. Paste the form's 'action' URL here." }

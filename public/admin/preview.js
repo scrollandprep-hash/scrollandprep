@@ -5,7 +5,7 @@
   var h = window.h;
 
   var SECTIONS = { daily: 'Daily Scroll', prelims: 'Prelims Pointers', mains: 'Mains Angle', visuals: 'Visual Notes' };
-  var COLORS = ['#1f4bff', '#e8364f', '#13a26b', '#ff8a00', '#141414', '#7a3cff'];
+  var VARIANTS = [['#f6f4f0', '#141414', '#a3150f'], ['#141414', '#ffffff', '#a3150f'], ['#a3150f', '#ffffff', '#ffffff']];
 
   function fmt(d) {
     if (!d) return '';
@@ -13,10 +13,14 @@
     if (isNaN(dt)) return '';
     return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   }
-  function colorFor(key) {
+  function variantFor(key) {
     var x = 0;
     for (var i = 0; i < key.length; i++) x = (x * 31 + key.charCodeAt(i)) >>> 0;
-    return COLORS[x % COLORS.length];
+    return VARIANTS[x % 3];
+  }
+  function mark(color) {
+    return h('svg', { viewBox: '0 0 14 22', className: 'mk', style: { fill: color } },
+      h('path', { d: 'M1 0h12l-3 14H4z' }), h('path', { d: 'M7 16l3.5 2-1 4h-5l-1-4z' }));
   }
   function label(data) {
     var t = data.get('thumb_label');
@@ -39,8 +43,9 @@
     var tall = section === 'visuals';
     var reel = data.get('reel');
 
-    var thumb = h('div', { className: 'thumb' + (tall ? ' tall' : ''), style: { background: colorFor(entry.get('slug') || title) } },
-      imgUrl ? h('img', { src: imgUrl, alt: '' }) : h('b', {}, label(data)));
+    var v = variantFor(entry.get('slug') || title);
+    var thumb = h('div', { className: 'thumb' + (tall ? ' tall' : ''), style: { background: v[0], color: v[1] } },
+      imgUrl ? h('img', { src: imgUrl, alt: '' }) : [mark(v[2]), h('b', { key: 'b' }, label(data))]);
 
     var card = section === 'prelims'
       ? h('div', { className: 'row' },
