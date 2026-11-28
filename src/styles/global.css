@@ -188,3 +188,10 @@ dialog.player::backdrop{background:rgba(20,20,20,.72);backdrop-filter:blur(3px)}
 .pl-body .instagram-media a{color:var(--mute);font-weight:600;text-decoration:none}
 .pl-body iframe{border-radius:12px!important}
 .pl-out{align-self:center;font-weight:600;color:var(--red);text-decoration:none;font-size:15px;padding:6px}
+.rimg.blank{background:var(--ink)}
+.rimg.blank.alt{background:var(--red)}
+.rfall{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:16px;color:#fff}
+.rfall .rmk{width:26px;height:40px;fill:var(--red);margin-bottom:auto;margin-top:44px}
+.rimg.alt .rfall .rmk{fill:#fff}
+.rfall b{font:800 22px/1.05 Archivo,sans-serif;letter-spacing:-.02em}
+.rfall small{font-size:13px;opacity:.8}

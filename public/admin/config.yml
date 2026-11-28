@@ -173,10 +173,10 @@ collections:
             name: "instagram_reels"
             widget: "list"
             hint: "Newest first. Upload each reel's cover image and paste its Instagram link."
-            summary: "{{fields.title}}"
+            summary: "{{fields.title}} {{fields.url}}"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Cover image", name: "image", widget: "image", media_folder: "/public/uploads/reels", public_folder: "/uploads/reels" }
+              - { label: "Title", name: "title", widget: "string", required: false, hint: "Optional. Shown under the card." }
+              - { label: "Cover image", name: "image", widget: "image", required: false, media_folder: "/public/uploads/reels", public_folder: "/uploads/reels", hint: "Optional. Without one, a branded card is shown." }
               - { label: "Reel link", name: "url", widget: "string" }
           - { label: "Exam filter chips", name: "exam_filters", widget: "list", hint: "If you add an exam here, also add it to the Exams options in the dashboard (ask your developer)." }
           - { label: "Subscribe box title", name: "subscribe_title", widget: "string" }

@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import Mark from './Mark.astro';
 const reels = site.instagram_reels ?? [];
 ---
 {reels.length > 0 && (
@@ -13,13 +14,15 @@ const reels = site.instagram_reels ?? [];
         </div>
       </div>
       <div class="rs" tabindex="0" aria-label="Latest reels">
-        {reels.map((r) => (
-          <a class="reel" href={r.url || site.instagram_url} target="_blank" rel="noopener" data-title={r.title}>
-            <div class="rimg">
-              {r.image && <img src={r.image} alt="" loading="lazy">}
+        {reels.map((r, i) => (
+          <a class="reel" href={r.url || site.instagram_url} target="_blank" rel="noopener" data-title={r.title || 'ScrollandPrep reel'} aria-label={r.title || `Watch reel ${i + 1}`}>
+            <div class:list={['rimg', { blank: !r.image, alt: !r.image && i % 2 === 1 }]}>
+              {r.image
+                ? <img src={r.image} alt="" loading="lazy">
+                : <div class="rfall"><Mark class="rmk" /><b>Tap to watch</b><small>{site.instagram_handle}</small></div>}
               <span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
             </div>
-            <span>{r.title}</span>
+            {r.title && <span>{r.title}</span>}
           </a>
         ))}
       </div>
